@@ -1,4 +1,17 @@
-# iEleezabet RC5.7
+# iEleezabet
+
+[Официальный сайт](https://eleezabet.lol/) · [Все выпуски](https://github.com/antieleezabet/iEleezabet/releases)
+
+## Скачать актуальную тестовую версию
+
+| Платформа | Скачать | Установка |
+| --- | --- | --- |
+| macOS 12+ · RC5.9 | [EL12RC59.zip](https://github.com/antieleezabet/iEleezabet/releases/download/v5.9.0-rc/EL12RC59.zip) | Распакуйте в Загрузки, установите Command Line Tools и выполните `cd ~/Downloads/EL12RC59 && bash build.command`. |
+| Windows 10/11 x64 · RC5.8 | [iEleezabet-RC5.8-Setup-x64.exe](https://github.com/antieleezabet/iEleezabet/releases/download/v5.8.0-rc/iEleezabet-RC5.8-Setup-x64.exe) | Тестовый установщик без цифровой подписи. Нужны WebView2 и .NET Framework 4.8. |
+
+Обновления пока устанавливаются вручную. Архивы GitHub **Source code** — это исходники, а не установщики. Ниже приведена документация для предыдущего снимка исходников.
+
+## Исходники RC5.7
 
 Исходники без медиа, готовых программ, ключей и истории. Действия по клику — плевок, крик с жестом, бросок. Предусмотрены пять размеров. Для проверки LIVE задайте window.liveChannel в локальном twitch.js. В исходном дереве сетевой запрос статуса без этой настройки пропускается.
 
