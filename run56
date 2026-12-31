@@ -1,0 +1,21 @@
+set -eu
+source env54
+cd rc56
+mkdir -p app lab/TestFeed
+cp -r lab/scene app/
+cp lab/*.dll lab/*.wav lab/*.txt lab/THREE-LICENSE app/
+build_pet(){
+ echo "[assembly:System.Reflection.AssemblyVersion(\"5.6.0.$1\")]" >Version.cs
+ compile -r:lab/Microsoft.Web.WebView2.Core.dll,lab/Microsoft.Web.WebView2.WinForms.dll -target:winexe -platform:x64 -out:"$2" Pet.cs Motion.cs Startup.cs Audio.cs "$3" Version.cs
+}
+build_pet 0 app/iEleezabet.exe Manual.cs
+compile -target:winexe -platform:x64 -out:app/Launcher.exe Release.cs
+build_pet 0 lab/iEleezabet.exe Updates.cs
+build_pet 1 lab/TestFeed/candidate.exe Updates.cs
+bash sign-test.sh
+compile -target:winexe -platform:x64 -out:lab/Launcher.exe Launcher.cs Updates.cs Pin.cs
+compile -define:LAB -main:Checks -out:Checks.exe Launcher.cs Updates.cs Pin.cs Checks.cs
+mono Checks.exe
+compile Motion.cs Test.cs -out:MotionTests.exe
+mono MotionTests.exe
+makensis -V2 install.nsi

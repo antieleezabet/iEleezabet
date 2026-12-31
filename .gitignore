@@ -1,0 +1,17 @@
+node_modules/
+*.glb
+*.wav
+*.exe
+*.dll
+*.zip
+*.pem
+*.pfx
+*.key
+*.env
+*.log
+**/TestFeed/
+**/Pin.cs
+**/Version.cs
+**/model.js
+**/scene.bundle.js
+rc56/app/

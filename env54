@@ -1,0 +1,4 @@
+set -e
+R=${NET48:?Set_NET48_reference_directory}
+MCS=${MCS:?Set_path_to_mcs.exe}
+compile(){ mono "$MCS" -noconfig -nostdlib -r:"$R/mscorlib.dll,$R/System.dll,$R/System.Core.dll,$R/System.Windows.Forms.dll,$R/System.Drawing.dll" "$@"; }
